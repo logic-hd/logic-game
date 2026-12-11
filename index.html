@@ -35,7 +35,7 @@ display:flex;flex-direction:column;gap:10px;transition:.18s;box-shadow:0 14px 34
 .who{display:flex;align-items:center;gap:11px}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:16px;
 background:#4c3043;color:#e8e3ea;flex:none}
-.av svg{width:24px;height:24px;display:block}
+.av svg{width:26px;height:26px;display:block}
 .av.unk{background:#3f3b4c;color:#9f95a1;font-size:17px}
 .av.good{background:rgba(232,200,106,.16);color:#e8c86a;box-shadow:inset 0 0 0 1px rgba(232,200,106,.35)}
 .av.bad{background:rgba(140,54,66,.3);color:#d79a9a;box-shadow:inset 0 0 0 1px rgba(197,138,138,.35)}
@@ -308,16 +308,16 @@ const DIFF=['Лёгкая','Средняя','Сложная'][HARD?(N>5?2:1):0];
 document.getElementById('date').textContent=String(LD).padStart(2,'0')+'.'+String(LM).padStart(2,'0')+'.'+LY;
 document.getElementById('diff').textContent=DIFF;
 
-const FACE_GOOD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '+
- 'stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.4 15.9 9.1H8.1Z"/>'+
- '<path d="M8.1 9.1h7.8"/><circle cx="12" cy="13.4" r="3.3"/>'+
- '<path d="M5.8 21.4c.8-2.8 3.2-4.4 6.2-4.4s5.4 1.6 6.2 4.4"/></svg>';
-const FACE_BAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" '+
- 'stroke-linecap="round" stroke-linejoin="round">'+
- '<path d="M12 1.6c4.5 2.3 6.6 5 6.6 8.6 0 4.8-2.5 8.6-6.6 12.2C7.9 18.8 5.4 15 5.4 10.2 5.4 6.6 7.5 3.9 12 1.6Z" '+
- 'fill="currentColor" fill-opacity=".2"/>'+
- '<path d="M8.5 12.2 11.2 10.6M15.5 12.2 12.8 10.6"/>'+
- '<path d="M9.7 16.1l1.15.95L12 16.1l1.15.95 1.15-.95"/></svg>';
+const FACE_GOOD='<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">'+
+ '<path d="M16 2.4c3 4 5 6.9 5 9.6 0 3-2.2 5.2-5 5.2s-5-2.2-5-5.2c0-2.7 2-5.6 5-9.6Z"/>'+
+ '<rect x="12.4" y="18.6" width="7.2" height="9.6" rx="1.8"/>'+
+ '<rect x="10.6" y="28.2" width="10.8" height="2" rx="1"/></svg>';
+const FACE_BAD='<svg viewBox="0 0 32 32" fill="currentColor" fill-rule="evenodd" aria-hidden="true">'+
+ '<path d="M16 3.4c6 0 10.4 4.3 10.4 10.2 0 3.6-1.7 6.4-4.2 8.2v3.4c0 1.6-1.3 2.9-2.9 2.9h-6.6'+
+ 'c-1.6 0-2.9-1.3-2.9-2.9v-3.4C7.3 20 5.6 17.2 5.6 13.6 5.6 7.7 10 3.4 16 3.4Z'+
+ 'M9 13.6a2.9 2.9 0 1 0 5.8 0 2.9 2.9 0 1 0-5.8 0Z'+
+ 'M17.2 13.6a2.9 2.9 0 1 0 5.8 0 2.9 2.9 0 1 0-5.8 0Z'+
+ 'M14.6 19.6h2.8L16 22.2Z"/></svg>';
 
 /* ---------- состояние ---------- */
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
