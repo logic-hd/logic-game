@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тёмные маги в Хогвартсе — задача дня</title>
-<meta name="claude:search" content="Ежедневная логическая головоломка: в Хогвартсе скрываются тёмные маги под личиной обитателей. Настоящий обитатель всегда говорит правду, тёмный маг всегда лжёт; по их высказываниям нужно вычислить, кто есть кто, за три попытки. Тёмная страница с карточками персонажей, подсказкой по приёмам решения и разбором ответа. Задача рыцарей и лжецов в духе Смаллиана.">
+<meta name="claude:search" content="Ежедневная логическая головоломка: в Хогвартсе скрываются тёмные маги под личиной жителей. Житель Хогвартса всегда говорит правду, тёмный маг всегда лжёт; по их высказываниям нужно вычислить, кто есть кто, за три попытки. Тёмная страница с карточками персонажей, подсказкой по приёмам решения и разбором ответа. Задача рыцарей и лжецов в духе Смаллиана.">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMyZDJkM2UiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiM4NUM3RjIiIHN0cm9rZS13aWR0aD0iNCI+PGNpcmNsZSBjeD0iMjUuNSIgY3k9IjMyIiByPSIxNCIvPjxjaXJjbGUgY3g9IjM4LjUiIGN5PSIzMiIgcj0iMTQiLz48L2c+PC9zdmc+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -187,7 +187,7 @@ width:7px;height:7px;border:1px solid rgba(133,199,242,.75)}
   <button class="btn helpbtn" id="help" title="Как это решать">?</button>
 </div>
 <div class="intro">
-  Ночью в Хогвартс проникли <b>тёмные маги</b> под личиной обитателей. Настоящий обитатель
+  Ночью в Хогвартс проникли <b>тёмные маги</b> под личиной жителей. Житель Хогвартса
   <b>всегда говорит правду</b>, тёмный маг <b>всегда лжёт</b> — ни один не оговорится.
   Под каждым портретом отметьте, кто перед вами, и замкните проверку. Попыток три.
 </div>
@@ -231,7 +231,7 @@ width:7px;height:7px;border:1px solid rgba(133,199,242,.75)}
     лжецом он быть не может: лжец ошибается <i>всегда</i>. Это ограничение сильнее, чем кажется.</li>
   </ol>
   <div class="tip">И осторожнее с отрицаниями. «Неверно, что ровно один из двоих — маг»
-  означает не «ни одного», а «оба одинаковы»: либо оба маги, либо оба обитатели.</div>
+  означает не «ни одного», а «оба одинаковы»: либо оба маги, либо оба жители.</div>
 </div></div>
 <script>
 /* ---------- генератор ---------- */
@@ -248,15 +248,15 @@ function mk(r,n,speaker,hard){
   const kinds=hard?['is','is','and','or','impl','xor','count']:['is','is','is','and','or','xor'];
   const k=pick(r,kinds);
   if(k==='is'){const a=o(),v=r()<.5;
-    return{ev:s=>s[a]===v, tx:N=>`${N[a]} — ${v?'настоящий обитатель':'тёмный маг'}.`};}
+    return{ev:s=>s[a]===v, tx:N=>`${N[a]} — ${v?'житель Хогвартса':'тёмный маг'}.`};}
   if(k==='and'){const[a,b]=two(),v=r()<.5;
-    return{ev:s=>(s[a]===v)&&(s[b]===v), tx:N=>`И ${N[a]}, и ${N[b]} — ${v?'настоящие обитатели':'тёмные маги'}.`};}
+    return{ev:s=>(s[a]===v)&&(s[b]===v), tx:N=>`И ${N[a]}, и ${N[b]} — ${v?'жители Хогвартса':'тёмные маги'}.`};}
   if(k==='or'){const[a,b]=two(),v=r()<.5;
-    return{ev:s=>(s[a]===v)||(s[b]===v), tx:N=>`Хотя бы один из двоих — ${N[a]} или ${N[b]} — ${v?'настоящий обитатель':'тёмный маг'}.`};}
+    return{ev:s=>(s[a]===v)||(s[b]===v), tx:N=>`Хотя бы один из двоих — ${N[a]} или ${N[b]} — ${v?'житель Хогвартса':'тёмный маг'}.`};}
   if(k==='xor'){const[a,b]=two();
     return{ev:s=>s[a]!==s[b], tx:N=>`Ровно один из двоих — ${N[a]} или ${N[b]} — тёмный маг.`};}
   if(k==='impl'){const[a,b]=two(),v=r()<.5;
-    return{ev:s=>!s[a]||(s[b]===v), tx:N=>`Если ${N[a]} говорит правду, то ${N[b]} — ${v?'настоящий обитатель':'тёмный маг'}.`};}
+    return{ev:s=>!s[a]||(s[b]===v), tx:N=>`Если ${N[a]} говорит правду, то ${N[b]} — ${v?'житель Хогвартса':'тёмный маг'}.`};}
   const c=1+Math.floor(r()*(n-1));
   const pl=k=>{const a=k%10,b=k%100;return a===1&&b!==11?'тёмный маг':(a>=2&&a<=4&&(b<12||b>14))?'тёмных мага':'тёмных магов';};
   return{ev:s=>s.filter(x=>!x).length===c, tx:()=>`Среди нас ровно ${c===1?'один тёмный маг':c+' '+pl(c)}.`};
@@ -283,7 +283,7 @@ function build(seed,n,hard,lines){
       if(st.every(s=>s.ev(a)===a[s.who])){sols++;only=a;if(sols>1)break;}
     }
     if(sols!==1) continue;
-    const direct=st.filter(s=>/— (настоящий обитатель|тёмный маг)\.$/.test(s.tx(NAMES))).length;
+    const direct=st.filter(s=>/— (житель Хогвартса|тёмный маг)\.$/.test(s.tx(NAMES))).length;
     if(direct>Math.ceil(st.length/2)) continue;
     const names=[...NAMES].sort(()=>r()-.5).slice(0,n);
     return{truth:only,st,names};
@@ -334,7 +334,7 @@ function draw(){
     const c=document.createElement('div');
     c.className='card'+(S.picks[i]===true?' t':S.picks[i]===false?' f':'');
     c.innerHTML=`<div class="who"><div class="av ${S.done?(P.truth[i]?'good':'bad'):'unk'}">${S.done?(P.truth[i]?FACE_GOOD:FACE_BAD):'?'}</div>
-      <div class="nm">${nm}<small>${S.done?(P.truth[i]?'настоящий обитатель':'тёмный маг'):'обитатель или тёмный маг?'}</small></div></div>
+      <div class="nm">${nm}<small>${S.done?(P.truth[i]?'житель Хогвартса':'тёмный маг'):'житель или тёмный маг?'}</small></div></div>
       <div class="says">${said}</div>
       <div class="pick"><button data-i="${i}" data-v="1" class="${S.picks[i]===true?'on':''}">Правда</button>
       <button data-i="${i}" data-v="0" class="no ${S.picks[i]===false?'on':''}">Ложь</button></div>`;
@@ -378,7 +378,7 @@ function showSol(){
     const mine=P.st.filter(s=>s.who===i);
     const flip=T.slice(); flip[i]=!flip[i];
     const broken=P.st.find(s=>s.ev(flip)!==flip[s.who]);
-    h+=`<li><b>${n}</b> — <span class="${T[i]?'t':'f'}">${T[i]?'настоящий обитатель':'тёмный маг'}</span>. `+
+    h+=`<li><b>${n}</b> — <span class="${T[i]?'t':'f'}">${T[i]?'житель Хогвартса':'тёмный маг'}</span>. `+
        `Сказанное — ${mine.map(s=>'«'+s.tx(nm)+'»').join(' и ')} — ${T[i]?'правда':'ложь'}, что и требуется. `+
        (broken?`Если бы было наоборот, сломалось бы утверждение «${broken.tx(nm)}» — ${
          broken.who===i?'его собственные слова':'так сказал'+(FEM.has(nm[broken.who])?'а ':' ')+nm[broken.who]}.`:'')+`</li>`;
