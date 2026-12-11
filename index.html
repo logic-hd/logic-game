@@ -441,6 +441,8 @@ function showSubmit(){
 document.getElementById('send').onclick=async()=>{
   const inp=document.getElementById('nick'), m=document.getElementById('smsg');
   const nick=inp.value.trim().replace(/\s+/g,' ');
+  if(!S.done){m.textContent='Сначала решите сегодняшнюю задачу';m.className='msg err';return;}
+  if(store.get(sentKey,false)){m.textContent='Сегодня вы уже отметились';m.className='msg err';return;}
   if(nick.length<2){m.textContent='Имя покороче двух букв не считается';m.className='msg err';return;}
   const secs=Math.max(1,Math.min(86400,Math.round((Date.now()-store.get(t0key,Date.now()))/1000)));
   m.textContent='Отправляю…'; m.className='msg';
