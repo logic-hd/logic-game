@@ -18,10 +18,23 @@ h1{font-family:Comfortaa,sans-serif;font-weight:300;font-size:46px;margin:0;lett
 color:#cfe9fb;text-shadow:0 0 22px rgba(133,199,242,.35)}
 .sub{letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--dim);margin-top:8px}
 .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.meta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 18px;position:relative;z-index:70}
 .chip{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 16px;
 font-size:14px;color:var(--dim);letter-spacing:.04em}
 .chip b{font-weight:400;color:#cfe9fb;margin-left:6px}
+.tip{position:relative;cursor:help;outline:none}
+.tip:focus-visible{border-color:var(--soft)}
+.tipbox{position:absolute;left:50%;top:calc(100% + 11px);transform:translateX(-50%) translateY(-4px);
+width:320px;max-width:76vw;background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+padding:13px 15px;font-size:13.5px;line-height:1.55;color:var(--text);letter-spacing:0;text-align:left;
+box-shadow:0 18px 44px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:.16s;z-index:60;font-weight:300}
+.tipbox b{font-weight:400;color:#cfe9fb;margin-left:0}
+.tipbox::before{content:'';position:absolute;left:50%;margin-left:-6px;top:-6px;width:11px;height:11px;
+background:var(--panel2);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.tip:hover .tipbox,.tip:focus-within .tipbox{opacity:1;visibility:visible;transform:translateX(-50%)}
+@media(max-width:620px){.tipbox{left:0;transform:translateY(-4px);max-width:86vw}
+.tipbox::before{left:36px}
+.tip:hover .tipbox,.tip:focus-within .tipbox{transform:none}}
 .intro{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
 font-size:16px;line-height:1.6;color:var(--dim);margin-bottom:22px}
 .intro b{color:var(--text);font-weight:400}
@@ -187,7 +200,9 @@ width:7px;height:7px;border:1px solid rgba(133,199,242,.75)}
 <div class="meta">
   <div class="chip">Дата<b id="date"></b></div>
   <div class="chip">Попытки<b id="tries">3 / 3</b></div>
-  <div class="chip">Сложность<b id="diff"></b></div>
+  <div class="chip tip" tabindex="0">Сложность<b id="diff"></b>
+    <span class="tipbox">Зависит от дня недели. <b>Пн и вт</b> — четверо персонажей и только простые утверждения. <b>Ср</b> — пятеро, тоже простые. <b>Чт</b> — пятеро, появляются «если… то…» и подсчёт магов. <b>Пт</b> — то же, но каждый говорит по две реплики. <b>Сб</b> — шестеро. <b>Вс</b> — шестеро и снова по две реплики у каждого.</span>
+  </div>
   <div class="chip">Серия<b id="streak">0</b></div>
   <button class="btn helpbtn" id="help" title="Как это решать">?</button>
 </div>
