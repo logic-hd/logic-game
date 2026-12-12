@@ -330,7 +330,7 @@ const [,N,HARD,LINES]=LV[dow];
 let P=null;
 for(let s=0;s<40&&!P;s++) P=build(key+s*7919,N,HARD,LINES);
 if(!P) P=build(key,4,false,1);
-const DIFF=['Лёгкая','Средняя','Сложная'][HARD?(N>5?2:1):0];
+const DIFF=['Низкая','Средняя','Высокая'][HARD?(N>5?2:1):0];
 
 document.getElementById('date').textContent=String(LD).padStart(2,'0')+'.'+String(LM).padStart(2,'0')+'.'+LY;
 document.getElementById('diff').textContent=DIFF;
