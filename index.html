@@ -82,7 +82,8 @@ padding:12px 22px;font-family:inherit;font-size:15px;cursor:pointer;transition:.
 padding:20px 24px;display:none;line-height:1.65;font-size:16px}
 .sol.on{display:block}
 .sol h3{font-family:Comfortaa,sans-serif;font-weight:400;font-size:17px;margin:0 0 12px;color:#cfe9fb}
-.sol li{margin-bottom:9px}
+.sol li{margin-bottom:11px}
+.sol .snote{color:var(--dim);font-size:14px;margin:0 0 14px;line-height:1.5}
 .sol .t{color:var(--gold)}.sol .f{color:var(--bad)}
 .foot{margin-top:28px;font-size:13.5px;color:var(--dim);line-height:1.6}
 .card{position:relative;overflow:hidden}
@@ -259,6 +260,7 @@ width:7px;height:7px;border:1px solid rgba(133,199,242,.75)}
 <script>
 /* ---------- генератор ---------- */
 const NAMES=['Элдрик','Мирабель','Тобиас','Исольда','Фенвик','Люсинда','Корвин','Агата','Бастиан','Ровена','Теодор','Джеральдина'];
+const GEN={'Элдрик':'Элдрика','Мирабель':'Мирабель','Тобиас':'Тобиаса','Исольда':'Исольды','Фенвик':'Фенвика','Люсинда':'Люсинды','Корвин':'Корвина','Агата':'Агаты','Бастиан':'Бастиана','Ровена':'Ровены','Теодор':'Теодора','Джеральдина':'Джеральдины'};
 const FEM=new Set(['Мирабель','Исольда','Люсинда','Агата','Ровена','Джеральдина']);
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);
   t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
@@ -399,26 +401,52 @@ document.getElementById('clear').onclick=()=>{
 
 function showSol(){
   const el=document.getElementById('sol'); document.getElementById('solbtn').hidden=false;
-  const T=P.truth, nm=P.names;
-  let h='<h3>Разбор</h3><ol>';
-  nm.forEach((n,i)=>{
-    const mine=P.st.filter(s=>s.who===i);
-    const flip=T.slice(); flip[i]=!flip[i];
-    const brk=P.st.filter(s=>s.ev(flip)!==flip[s.who]);
-    const broken=brk.find(s=>s.who!==i)||brk[0];
+  const T=P.truth, nm=P.names, st=P.st, n=nm.length;
+  const role=v=>v?'житель Хогвартса':'тёмный маг';
+  const roleAcc=v=>v?'жителем Хогвартса':'тёмным магом';
+  const fits=a=>st.every(s=>s.ev(a)===a[s.who]);
+  const comps=(partial,extra)=>{const out=[];
+    for(let m=0;m<(1<<n);m++){const a=[...Array(n)].map((_,k)=>!!(m&(1<<k)));
+      let ok=true; for(let k=0;k<n;k++) if(partial[k]!==null&&partial[k]!==a[k]){ok=false;break;}
+      if(ok&&(!extra||extra(a))) out.push(a);}
+    return out;};
+  const fixed=new Array(n).fill(null), steps=[];
+  for(let g=0;g<n+2;g++){
+    let f=null;
+    for(let i=0;i<n;i++){ if(fixed[i]!==null) continue;
+      const w=fixed.slice(); w[i]=!T[i];
+      if(comps(w,fits).length===0){f=i;break;} }
+    if(f===null) break;
+    const w=fixed.slice(); w[f]=!T[f];
+    const own=st.filter(s=>s.who===f);
+    const cands=comps(w,a=>own.every(s=>s.ev(a)===a[f]));
+    let culprit=null;
+    if(cands.length) for(const s of st){ if(s.who!==f&&cands.every(a=>s.ev(a)!==a[s.who])){culprit=s;break;} }
+    steps.push({i:f,culprit,dead:cands.length===0,cands});
+    fixed[f]=T[f];
+  }
+  const order=steps.length===n?steps:nm.map((_,i)=>({i,culprit:null,dead:false,cands:[]}));
+  let h='<h3>Разбор</h3><p class="snote">Шаг за шагом: каждый следующий опирается на уже доказанное.</p><ol>';
+  order.forEach(step=>{
+    const i=step.i, mine=st.filter(s=>s.who===i);
     let why='';
-    if(broken){
-      const magi=flip.filter(x=>!x).length;
-      const note=/Среди нас ровно/.test(broken.tx(nm))?` (тёмных магов тогда было бы ${magi})`:'';
-      why=`Проверка от обратного: будь ${n} ${T[i]?'тёмным магом':'жителем Хогвартса'}, слова — `+
-          `«${broken.tx(nm)}»${note} — оказались бы ${broken.ev(flip)?'истинными':'ложными'}, `+
-          `а ${nm[broken.who]} в таком раскладе ${flip[broken.who]?'говорит правду':'лжёт'}. Противоречие.`;
+    if(step.dead){
+      why=`Будь ${nm[i]} ${roleAcc(!T[i])}, собственные слова противоречили бы этой роли.`;
+    } else if(step.culprit){
+      const c=step.culprit;
+      const val=step.cands.every(a=>c.ev(a))?'истинными':step.cands.every(a=>!c.ev(a))?'ложными':null;
+      const same=step.cands.every(a=>a[c.who]===step.cands[0][c.who]);
+      why=`Будь ${nm[i]} ${roleAcc(!T[i])}, то слова ${GEN[nm[c.who]]||nm[c.who]} «${c.tx(nm)}» `+
+          (val?`оказались бы ${val}`:'разошлись бы с его ролью')+
+          (same?`, хотя ${nm[c.who]} тогда ${step.cands[0][c.who]?'говорит правду':'лжёт'}`:'')+'.';
+    } else {
+      why=`Будь ${nm[i]} ${roleAcc(!T[i])}, ни один расклад остальных не сошёлся бы со всеми репликами.`;
     }
-    h+=`<li><b>${n}</b> — <span class="${T[i]?'t':'f'}">${T[i]?'житель Хогвартса':'тёмный маг'}</span>. `+
+    h+=`<li><b>${nm[i]}</b> — <span class="${T[i]?'t':'f'}">${role(T[i])}</span>. `+
        `Сказанное — ${mine.map(s=>'«'+s.tx(nm)+'»').join(' и ')} — ${T[i]?'правда':'ложь'}, что и требуется. `+
        why+`</li>`;
   });
-  h+='</ol><p style="color:var(--dim);margin:12px 0 0">Проверка перебором: из '+(1<<N)+
+  h+='</ol><p class="snote" style="margin:14px 0 0">Проверка перебором: из '+(1<<n)+
      ' возможных раскладов всем словам отвечает ровно один — этот.</p>';
   el.innerHTML=h;
 }
