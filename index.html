@@ -272,9 +272,11 @@ function mk(r,n,speaker,hard){
 
 function build(seed,n,hard,lines){
   const r=rng(seed);
+  const lo=Math.max(1,Math.round(n*0.34)), hi=Math.min(n-1,Math.round(n*0.66));
+  const k=lo+Math.floor(r()*(hi-lo+1));             // столько тёмных магов — одно число на весь день
   for(let attempt=0;attempt<4000;attempt++){
-    const truth=[...Array(n)].map(()=>r()<.5);
-    if(truth.every(x=>x)||truth.every(x=>!x)) continue;
+    const truth=[...Array(n)].map((_,i)=>i>=k);     // k лжецов, остальные правдивы
+    for(let i=truth.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=truth[i];truth[i]=truth[j];truth[j]=t;}
     const st=[];let ok=true;
     for(let i=0;i<n&&ok;i++){
       for(let j=0;j<lines;j++){
@@ -293,7 +295,9 @@ function build(seed,n,hard,lines){
     if(sols!==1) continue;
     const direct=st.filter(s=>/— (житель Хогвартса|тёмный маг)\.$/.test(s.tx(NAMES))).length;
     if(direct>Math.ceil(st.length/2)) continue;
-    const names=[...NAMES].sort(()=>r()-.5).slice(0,n);
+    const pool=[...NAMES];
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const t=pool[i];pool[i]=pool[j];pool[j]=t;}
+    const names=pool.slice(0,n);
     return{truth:only,st,names};
   }
   return null;
