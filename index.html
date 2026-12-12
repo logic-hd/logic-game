@@ -44,7 +44,9 @@ background:#4c3043;color:#e8e3ea;flex:none}
 @media(prefers-reduced-motion:reduce){.av.good,.av.bad{animation:none}}
 .nm{font-size:18px;line-height:1.1}
 .nm small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:3px}
-.says{font-size:16px;line-height:1.55;color:#e4dfe6;border-left:2px solid var(--line);padding-left:12px}
+.says{position:relative;font-size:16px;line-height:1.55;color:#e4dfe6;padding:2px 0 2px 24px;margin-top:2px}
+.says::before{content:'';position:absolute;left:9px;top:10px;bottom:3px;width:2px;border-radius:1px;background:linear-gradient(to bottom,rgba(133,199,242,.45),rgba(133,199,242,.12))}
+.says::after{content:'\00AB';position:absolute;left:-1px;top:-6px;width:21px;height:21px;border-radius:50%;background:var(--panel2);color:#9ecdf0;font-size:15px;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 1px rgba(133,199,242,.22)}
 .says p{margin:0 0 7px}.says p:last-child{margin:0}
 .pick{display:flex;gap:8px;margin-top:auto}
 .pick button{flex:1;border:1px solid var(--line);background:transparent;color:var(--dim);
@@ -330,7 +332,7 @@ const cards=document.getElementById('cards');
 function draw(){
   cards.innerHTML='';
   P.names.forEach((nm,i)=>{
-    const said=P.st.filter(s=>s.who===i).map(s=>'<p>«'+s.tx(P.names)+'»</p>').join('');
+    const said=P.st.filter(s=>s.who===i).map(s=>'<p>'+s.tx(P.names)+'</p>').join('');
     const c=document.createElement('div');
     c.className='card'+(S.picks[i]===true?' t':S.picks[i]===false?' f':'');
     c.innerHTML=`<div class="who"><div class="av ${S.done?(P.truth[i]?'good':'bad'):'unk'}">${S.done?(P.truth[i]?FACE_GOOD:FACE_BAD):'?'}</div>
