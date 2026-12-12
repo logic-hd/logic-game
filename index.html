@@ -44,10 +44,12 @@ background:#4c3043;color:#e8e3ea;flex:none}
 @media(prefers-reduced-motion:reduce){.av.good,.av.bad{animation:none}}
 .nm{font-size:18px;line-height:1.1}
 .nm small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:3px}
-.says{position:relative;font-size:16px;line-height:1.55;color:#e4dfe6;padding:2px 0 2px 24px;margin-top:2px}
-.says::before{content:'';position:absolute;left:9px;top:10px;bottom:3px;width:2px;border-radius:1px;background:linear-gradient(to bottom,rgba(133,199,242,.45),rgba(133,199,242,.12))}
-.says::after{content:'\00AB';position:absolute;left:-1px;top:-6px;width:21px;height:21px;border-radius:50%;background:var(--panel2);color:#9ecdf0;font-size:15px;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 1px rgba(133,199,242,.22)}
-.says p{margin:0 0 7px}.says p:last-child{margin:0}
+.says{display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5;color:#e4dfe6;margin-top:4px}
+.says p{position:relative;margin:0;padding:10px 15px;border-radius:14px;border-top-left-radius:6px;
+background:rgba(133,199,242,.085)}
+.says p:first-child::before{content:'';position:absolute;left:13px;top:-7px;
+border:7px solid transparent;border-top:0;border-bottom-color:rgba(133,199,242,.085)}
+
 .pick{display:flex;gap:8px;margin-top:auto}
 .pick button{flex:1;border:1px solid var(--line);background:transparent;color:var(--dim);
 border-radius:9px;padding:10px 6px;font-family:inherit;font-size:14.5px;cursor:pointer;transition:.15s}
