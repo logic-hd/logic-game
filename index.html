@@ -404,11 +404,19 @@ function showSol(){
   nm.forEach((n,i)=>{
     const mine=P.st.filter(s=>s.who===i);
     const flip=T.slice(); flip[i]=!flip[i];
-    const broken=P.st.find(s=>s.ev(flip)!==flip[s.who]);
+    const brk=P.st.filter(s=>s.ev(flip)!==flip[s.who]);
+    const broken=brk.find(s=>s.who!==i)||brk[0];
+    let why='';
+    if(broken){
+      const magi=flip.filter(x=>!x).length;
+      const note=/Среди нас ровно/.test(broken.tx(nm))?` (тёмных магов тогда было бы ${magi})`:'';
+      why=`Проверка от обратного: будь ${n} ${T[i]?'тёмным магом':'жителем Хогвартса'}, слова — `+
+          `«${broken.tx(nm)}»${note} — оказались бы ${broken.ev(flip)?'истинными':'ложными'}, `+
+          `а ${nm[broken.who]} в таком раскладе ${flip[broken.who]?'говорит правду':'лжёт'}. Противоречие.`;
+    }
     h+=`<li><b>${n}</b> — <span class="${T[i]?'t':'f'}">${T[i]?'житель Хогвартса':'тёмный маг'}</span>. `+
        `Сказанное — ${mine.map(s=>'«'+s.tx(nm)+'»').join(' и ')} — ${T[i]?'правда':'ложь'}, что и требуется. `+
-       (broken?`Если бы было наоборот, сломалось бы утверждение «${broken.tx(nm)}» — ${
-         broken.who===i?'его собственные слова':'так сказал'+(FEM.has(nm[broken.who])?'а ':' ')+nm[broken.who]}.`:'')+`</li>`;
+       why+`</li>`;
   });
   h+='</ol><p style="color:var(--dim);margin:12px 0 0">Проверка перебором: из '+(1<<N)+
      ' возможных раскладов всем словам отвечает ровно один — этот.</p>';
