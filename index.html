@@ -469,7 +469,6 @@ const SB={u:'https://ufkalugaeqsgivwqeath.supabase.co/rest/v1/scores',
   k:'sb_publishable_Dw2878iV-8-bzE0Ei9zlWw_Mw6MvxU2'};
 const sbH=()=>({apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'});
 const utc=d=>new Date(Date.UTC(LY,LM-1,LD-(d||0))).toISOString().slice(0,10);
-const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
 const t0key='dm_t0_'+key, sentKey='dm_sent_'+key;
 if(!store.get(t0key,0)) store.set(t0key,Date.now());
 let mode='day', board=null, myNick=store.get('dm_nick','');
@@ -479,8 +478,9 @@ function brow(place,nick,val,time,me){
   const a=document.createElement('span'); a.className='pl'; a.textContent=place;
   const b=document.createElement('span'); b.className='nk'; b.textContent=nick;
   const c=document.createElement('span'); c.className='vv'; c.textContent=val;
-  const e=document.createElement('span'); e.className='tm'; e.textContent=time;
-  d.append(a,b,c,e); return d;
+  d.append(a,b,c);
+  if(time){const e=document.createElement('span'); e.className='tm'; e.textContent=time; d.append(e);}
+  return d;
 }
 function drawBoard(){
   const w=document.getElementById('btable'); w.textContent='';
@@ -491,11 +491,11 @@ function drawBoard(){
   const mine=(myNick||'').toLowerCase();
   if(mode==='day'){
     const rows=[...board].filter(r=>r.day===utc())
-      .sort((a,b)=>a.tries-b.tries||a.seconds-b.seconds);
+      .sort((a,b)=>a.tries-b.tries||a.id-b.id);
     if(!rows.length){const p=document.createElement('div');p.className='bempty';
       p.textContent='Сегодня ещё никто не отметился — решите задачу и впишите своё имя первым.';w.appendChild(p);return;}
     rows.forEach((r,i)=>w.appendChild(brow(i+1,r.nick,
-      r.tries===1?'с первой':r.tries+' попытки',mmss(r.seconds),r.nick.toLowerCase()===mine)));
+      r.tries===1?'с первой':r.tries+' попытки','',r.nick.toLowerCase()===mine)));
   }else{
     const agg={};
     for(const r of board){const k=r.nick.toLowerCase();
@@ -512,7 +512,7 @@ function drawBoard(){
 async function loadBoard(){
   document.getElementById('board').hidden=false; drawBoard();
   try{
-    const q=SB.u+'?select=nick,tries,seconds,day&day=gte.'+utc(6)+'&order=tries.asc,seconds.asc&limit=400';
+    const q=SB.u+'?select=id,nick,tries,day&day=gte.'+utc(6)+'&order=tries.asc,id.asc&limit=400';
     const r=await fetch(q,{headers:sbH(),cache:'no-store'});
     if(!r.ok) throw 0;
     board=await r.json();
